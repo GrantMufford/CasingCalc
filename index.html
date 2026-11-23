@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CasingCalc: Sausage Casing Length Calculator – How Much Casing Per kg of Meat</title>
+<meta name="description" content="Free sausage casing calculator. Find out how many meters of sheep, hog or beef casing you need for your meat, or how many kg of sausage a length of casing will fill. Works offline.">
+<meta name="theme-color" content="#4a2e1c">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7025951190938036"
+     crossorigin="anonymous"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2e1c'/%3E%3Cpath d='M14 40c0-12 10-22 22-22h6a8 8 0 0 1 0 16h-6a6 6 0 0 0-6 6 8 8 0 0 1-16 0z' fill='%23c8644a'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --cream: #f6ecd9;
+    --paper: #fbf5e9;
+    --paper-edge: #e8d8bb;
+    --wood-dark: #3a2416;
+    --wood: #5a3a24;
+    --wood-light: #8a5a36;
+    --brown-ink: #3b2a1e;
+    --muted: #7a624c;
+    --rust: #a8462c;
+    --rust-dark: #87351f;
+    --mustard: #c9952e;
+    --sage: #6f7a4f;
+    --radius: 18px;
+    --shadow: 0 2px 0 rgba(58, 36, 22, .25), 0 10px 24px -8px rgba(58, 36, 22, .45);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --slab: "Rockwell", "Roboto Slab", "Clarendon", "Courier New", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    color: var(--brown-ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.55;
+    background: var(--wood);
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 14px 48px; }
+
+  /* Header sign */
+  header.sign {
+    text-align: center;
+    color: var(--cream);
+    padding: 18px 8px 6px;
+  }
+  h1 {
+    font-family: var(--slab);
+    font-weight: 700;
+    font-size: clamp(30px, 9vw, 46px);
+    line-height: 1.05;
+    margin: 8px 0 6px;
+    text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  }
+  h1 small {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: .42em;
+    color: #e9d6b4;
+    margin-top: 6px;
+    letter-spacing: .01em;
+  }
+
+  /* Paper card */
+  .card {
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--paper-edge);
+    padding: 22px 18px;
+    margin-top: 18px;
+  }
+
+  .intro p { margin: 0 0 10px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro strong { color: var(--rust-dark); }
+
+  h2 {
+    font-family: var(--slab);
+    font-size: 22px;
+    margin: 0 0 14px;
+    color: var(--wood-dark);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--paper-edge) 0 8px, transparent 8px 14px); }
+
+  /* Tabs */
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--wood-dark);
+    padding: 6px; border-radius: 16px;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.4);
+  }
+  .tab {
+    appearance: none; border: 0; cursor: pointer;
+    min-height: 56px; padding: 10px 8px;
+    border-radius: 12px;
+    font-family: var(--slab); font-size: 16px; font-weight: 700;
+    color: #e9d6b4; background: transparent;
+    transition: background .2s, color .2s, transform .1s;
+  }
+  .tab[aria-selected="true"] {
+    background: var(--cream); color: var(--wood-dark);
+    box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  }
+  .tab:active { transform: scale(.98); }
+
+  .panel { padding-top: 20px; }
+  .panel[hidden] { display: none; }
+
+  .field { margin-bottom: 22px; }
+  .label {
+    display: block;
+    font-family: var(--slab); font-weight: 700;
+    font-size: 15px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* Weight readout + slider */
+  .readout {
+    display: flex; align-items: baseline; justify-content: center; gap: 6px;
+    font-family: var(--slab); color: var(--wood-dark);
+    margin-bottom: 8px;
+  }
+  .readout output { font-size: 44px; font-weight: 700; line-height: 1; }
+  .readout span { font-size: 20px; color: var(--muted); }
+
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 44px; background: transparent; margin: 0;
+    --pct: 21%;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 14px; border-radius: 99px;
+    background: linear-gradient(90deg, var(--rust) 0 var(--pct), #e2cfae var(--pct) 100%);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.25);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 14px; border-radius: 99px; background: #e2cfae;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.25);
+  }
+  input[type="range"]::-moz-range-progress { height: 14px; border-radius: 99px; background: var(--rust); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 38px; height: 38px; margin-top: -12px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6e4, var(--cream) 45%, #d9c29c);
+    border: 3px solid var(--wood-dark);
+    box-shadow: 0 3px 6px rgba(0,0,0,.35);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6e4, var(--cream) 45%, #d9c29c);
+    border: 3px solid var(--wood-dark);
+    box-shadow: 0 3px 6px rgba(0,0,0,.35);
+  }
+  .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); font-family: var(--sans); }
+
+  /* Length input */
+  .num-wrap { position: relative; }
+  input[type="number"] {
+    width: 100%; min-height: 64px;
+    padding: 12px 70px 12px 18px;
+    font-family: var(--slab); font-size: 28px; font-weight: 700;
+    color: var(--wood-dark);
+    background: #fffaf0;
+    border: 2px solid var(--paper-edge);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 4px rgba(58,36,22,.12);
+  }
+  input[type="number"]:focus { outline: none; border-color: var(--mustard); box-shadow: 0 0 0 4px rgba(201,149,46,.25); }
+  .num-wrap .unit {
+    position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+    font-family: var(--slab); font-size: 20px; color: var(--muted); pointer-events: none;
+  }
+
+  /* Casing toggles */
+  .toggles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .toggle {
+    appearance: none; cursor: pointer;
+    min-height: 84px; padding: 10px 6px;
+    border-radius: 14px;
+    border: 2px solid var(--paper-edge);
+    background: #fffaf0;
+    color: var(--wood-dark);
+    font-family: var(--slab);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
+    box-shadow: 0 2px 0 var(--paper-edge);
+  }
+  .toggle .ring {
+    display: block; border-radius: 50%;
+    border: 3px solid currentColor; opacity: .75;
+  }
+  .toggle .name { font-size: 18px; font-weight: 700; line-height: 1.1; }
+  .toggle .mm { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+  .toggle[aria-pressed="true"] {
+    background: var(--wood-dark); border-color: var(--wood-dark); color: var(--cream);
+    box-shadow: 0 2px 0 #1e120a, inset 0 0 0 2px var(--mustard);
+  }
+  .toggle[aria-pressed="true"] .mm { color: #e9d6b4; }
+  .toggle:active { transform: translateY(2px); box-shadow: none; }
+
+  /* Primary button */
+  .btn {
+    appearance: none; border: 0; cursor: pointer;
+    width: 100%; min-height: 64px;
+    border-radius: 16px;
+    font-family: var(--slab); font-size: 21px; font-weight: 700; letter-spacing: .03em;
+    color: #fff7ea;
+    background: linear-gradient(180deg, #bd5536, var(--rust) 55%, var(--rust-dark));
+    box-shadow: 0 4px 0 #5f2414, 0 10px 18px -6px rgba(95,36,20,.6);
+    text-shadow: 0 1px 0 rgba(0,0,0,.25);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .btn:active { transform: translateY(4px); box-shadow: 0 0 0 #5f2414; }
+
+  :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+  /* Responsive advertising space */
+  .ad-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: clamp(100px, 25vw, 140px);
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid var(--paper-edge);
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  /* Result */
+  .result {
+    margin-top: 22px;
+    min-height: 120px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 22px 16px;
+    border-radius: 16px;
+    border: 2px dashed #d6bf98;
+    background: #f3e6cd;
+  }
+  .result .placeholder { color: var(--muted); font-style: italic; font-size: 17px; }
+  .result .answer {
+    font-family: var(--slab);
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--wood-dark);
+  }
+  .result .answer b { color: var(--rust); font-size: 1.35em; white-space: nowrap; }
+  .result .sub { margin-top: 10px; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .result.pop { animation: pop .35s ease-out; }
+  @keyframes pop { 0% { transform: scale(.96); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+
+  .disclaimer {
+    margin: 12px 4px 0;
+    font-family: var(--sans);
+    font-size: 13px; line-height: 1.45;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Supplies */
+  .supplies p { margin: 0 0 14px; font-size: 16px; }
+  .shop { display: grid; gap: 10px; }
+  .shop a {
+    display: flex; align-items: center; gap: 14px;
+    min-height: 72px; padding: 12px 16px;
+    border-radius: 14px;
+    text-decoration: none;
+    background: #fffaf0;
+    border: 2px solid var(--paper-edge);
+    box-shadow: 0 3px 0 var(--paper-edge);
+    color: var(--wood-dark);
+    transition: transform .08s, box-shadow .08s, border-color .15s;
+  }
+  .shop a:hover { border-color: var(--mustard); }
+  .shop a:active { transform: translateY(3px); box-shadow: none; }
+  .shop .ico {
+    flex: 0 0 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--wood-dark); color: var(--mustard);
+    font-family: var(--slab); font-weight: 700; font-size: 20px;
+  }
+  .shop .txt { flex: 1; min-width: 0; }
+  .shop .title { display: block; font-family: var(--slab); font-weight: 700; font-size: 17px; line-height: 1.2; }
+  .shop .tag {
+    display: inline-block; margin-top: 4px;
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px;
+  }
+  .shop .arrow { font-size: 22px; color: var(--rust); }
+  .fine { margin-top: 12px; font-family: var(--sans); font-size: 12px; color: var(--muted); }
+
+  /* FAQ */
+  .faq details {
+    border-bottom: 2px dashed var(--paper-edge);
+  }
+  .faq details:last-of-type { border-bottom: 0; }
+  .faq summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    min-height: 60px; padding: 12px 2px;
+    font-family: var(--slab); font-weight: 700; font-size: 17px; line-height: 1.3;
+    color: var(--wood-dark);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; margin-left: auto; flex: 0 0 34px; height: 34px;
+    display: grid; place-items: center;
+    border-radius: 50%; background: var(--cream); border: 2px solid var(--paper-edge);
+    font-size: 22px; color: var(--rust); transition: transform .2s;
+  }
+  .faq details[open] summary::after { content: "–"; }
+  .faq .a { padding: 0 2px 16px; font-size: 16px; }
+  .faq .a p { margin: 0 0 8px; }
+  .faq table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14px; margin: 6px 0 10px; }
+  .faq th, .faq td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--paper-edge); }
+  .faq th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+
+  footer {
+    text-align: center; color: #e9d6b4; font-family: var(--sans); font-size: 13px;
+    margin-top: 26px; opacity: .85;
+  }
+
+  @media (min-width: 600px) {
+    .wrap { padding-top: 32px; }
+    .card { padding: 28px 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="sign">
+    <h1>CasingCalc<small>Sausage Casing Length Calculator</small></h1>
+  </header>
+
+  <!-- SEO intro -->
+  <section class="card intro" aria-label="About this calculator">
+    <p>Making sausages at home? <strong>CasingCalc</strong> tells you how much sausage casing you need for your batch of meat, so you don't run short halfway through stuffing. Pick your meat weight and casing type (<strong>sheep</strong>, <strong>hog</strong> or <strong>beef</strong>) and get an instant estimate in meters.</p>
+    <p>Got leftover casing? Flip it around and see how many kilograms of sausage meat it will fill. Free to use, and it works offline right in your kitchen.</p>
+  </section>
+
+  <!-- Tool -->
+  <main class="card" id="tool">
+    <div class="tabs" role="tablist" aria-label="Calculator mode">
+      <button class="tab" role="tab" id="tab-need" aria-controls="panel-need" aria-selected="true">How much casing?</button>
+      <button class="tab" role="tab" id="tab-make" aria-controls="panel-make" aria-selected="false" tabindex="-1">What can I make?</button>
+    </div>
+
+    <!-- Tab 1 -->
+    <section class="panel" id="panel-need" role="tabpanel" aria-labelledby="tab-need">
+      <div class="field">
+        <label class="label" for="weight">Meat weight</label>
+        <div class="readout" aria-hidden="true"><output id="weightOut">5</output><span>kg</span></div>
+        <input type="range" id="weight" min="1" max="20" step="0.5" value="5" aria-valuetext="5 kilograms">
+        <div class="scale" aria-hidden="true"><span>1 kg</span><span>10 kg</span><span>20 kg</span></div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="need-casing-label">Casing diameter</span>
+        <div class="toggles" role="group" aria-labelledby="need-casing-label" data-group="need"></div>
+      </div>
+
+      <button class="btn" id="calcNeed" type="button">Calculate</button>
+
+      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
+
+      <div class="result" id="resultNeed" aria-live="polite">
+        <span class="placeholder">Set your meat weight and casing, then tap Calculate.</span>
+      </div>
+      <p class="disclaimer">Casings vary by supplier, grade and how firmly you stuff, so treat this as an estimate. We recommend buying 10–15% extra to allow for splits and tied ends.</p>
+    </section>
+
+    <!-- Tab 2 -->
+    <section class="panel" id="panel-make" role="tabpanel" aria-labelledby="tab-make" hidden>
+      <div class="field">
+        <label class="label" for="length">Casing length</label>
+        <div class="num-wrap">
+          <input type="number" id="length" inputmode="decimal" min="0.1" max="1000" step="0.5" value="10" placeholder="e.g. 10">
+          <span class="unit">m</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="make-casing-label">Casing diameter</span>
+        <div class="toggles" role="group" aria-labelledby="make-casing-label" data-group="make"></div>
+      </div>
+
+      <button class="btn" id="calcMake" type="button">Calculate</button>
+
+      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
+
+      <div class="result" id="resultMake" aria-live="polite">
+        <span class="placeholder">Enter your casing length, then tap Calculate.</span>
+      </div>
+      <p class="disclaimer">Casings vary by supplier, grade and how firmly you stuff, so treat this as an estimate.</p>
+    </section>
+  </main>
+
+  <!-- Supplies -->
+  <section class="card supplies" aria-labelledby="buy-h">
+    <h2 id="buy-h">Where to Buy Supplies</h2>
+    <p>Stock up on casings and gear before you start grinding.</p>
+    <div class="shop">
+      <a href="https://ebay.us/YsA2DU" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-sheep-casings">
+        <span class="ico" aria-hidden="true">e</span>
+        <span class="txt"><span class="title">Natural Sheep Casings</span><span class="tag">Affiliate link</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="https://ebay.us/2RhnqX" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-casings">
+        <span class="ico" aria-hidden="true">e</span>
+        <span class="txt"><span class="title">Natural Hog Casings</span><span class="tag">Affiliate link</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="https://ebay.us/pdQS4p" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-beef-casings">
+        <span class="ico" aria-hidden="true">e</span>
+        <span class="txt"><span class="title">Natural Beef Casings</span><span class="tag">Affiliate link</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+      <a href="https://ebay.us/mrPSRZ" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-general-supplies">
+        <span class="ico" aria-hidden="true">e</span>
+        <span class="txt"><span class="title">General Sausage-Making Supplies</span><span class="tag">Affiliate link</span></span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="fine">If you buy through these links we may earn a small commission at no extra cost to you.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+
+    <details>
+      <summary>How much casing do I need per kg of meat?</summary>
+      <div class="a">
+        <p>It depends on the casing diameter. The wider the casing, the more meat each meter holds, so you need fewer meters. Typical figures per kilogram:</p>
+        <table>
+          <thead><tr><th>Casing</th><th>Diameter</th><th>Per 1 kg meat</th></tr></thead>
+          <tbody>
+            <tr><td>Sheep</td><td>22–26 mm</td><td>≈ 3.3 m</td></tr>
+            <tr><td>Hog</td><td>32–35 mm</td><td>≈ 1.8 m</td></tr>
+            <tr><td>Beef</td><td>38 mm+</td><td>≈ 0.9 m</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary>How many kg of sausage does a hank of casing make?</summary>
+      <div class="a">
+        <p>A standard hank is about 91 m (100 yards). A hog casing hank fills roughly <strong>50 kg</strong> of meat, while a sheep casing hank fills about <strong>27 kg</strong>. Beef casings are usually sold in shorter sets, and each meter holds around 1.1 kg.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Should I buy extra casing for my batch?</summary>
+      <div class="a">
+        <p>Yes. Add 10–15% on top of the estimate. Natural casings come in uneven lengths, can tear while stuffing, and you lose a little at every tied end. Unused salted casings keep for months in the fridge, so leftovers are never wasted.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>CasingCalc · Estimates only · Works offline</footer>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much casing do I need per kg of meat?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the casing diameter. Roughly 3.3 m of sheep casing (22–26 mm), 1.8 m of hog casing (32–35 mm), or 0.9 m of beef casing (38 mm+) per kilogram of meat." }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kg of sausage does a hank of casing make?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A standard 91 m (100 yard) hank of hog casing fills roughly 50 kg of meat; a sheep casing hank fills about 27 kg. Beef casing holds around 1.1 kg per meter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I buy extra casing for my batch?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add 10–15% to the estimate to allow for uneven lengths, tears while stuffing, and casing lost at tied ends." }
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  // Approximate stuffed yield per meter of casing (kg of meat per meter).
+  var CASINGS = {
+    sheep: { name: "Sheep", label: "sheep", mm: "22–26mm", kgPerM: 0.30, ring: 16 },
+    hog:   { name: "Hog",   label: "hog",   mm: "32–35mm", kgPerM: 0.55, ring: 22 },
+    beef:  { name: "Beef",  label: "beef",  mm: "38mm+",   kgPerM: 1.10, ring: 28 }
+  };
+  var selected = { need: "hog", make: "hog" };
+
+  function fmt(n) {
+    var r = n >= 100 ? Math.round(n) : Math.round(n * 10) / 10;
+    return r.toLocaleString(undefined, { maximumFractionDigits: 1 });
+  }
+
+  // Build the casing toggle buttons in both tabs.
+  document.querySelectorAll(".toggles").forEach(function (group) {
+    var key = group.getAttribute("data-group");
+    Object.keys(CASINGS).forEach(function (id) {
+      var c = CASINGS[id];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "toggle";
+      b.setAttribute("data-casing", id);
+      b.setAttribute("aria-pressed", String(selected[key] === id));
+      b.innerHTML =
+        '<span class="ring" aria-hidden="true" style="width:' + c.ring + 'px;height:' + c.ring + 'px"></span>' +
+        '<span class="name">' + c.name + '</span>' +
+        '<span class="mm">' + c.mm + '</span>';
+      b.addEventListener("click", function () {
+        selected[key] = id;
+        group.querySelectorAll(".toggle").forEach(function (t) {
+          t.setAttribute("aria-pressed", String(t === b));
+        });
+      });
+      group.appendChild(b);
+    });
+  });
+
+  // Tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { selectTab(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        selectTab(next); next.focus(); e.preventDefault();
+      }
+    });
+  });
+
+  // Weight slider
+  var weight = document.getElementById("weight");
+  var weightOut = document.getElementById("weightOut");
+  function syncWeight() {
+    var v = parseFloat(weight.value);
+    weightOut.textContent = fmt(v);
+    weight.setAttribute("aria-valuetext", fmt(v) + " kilograms");
+    var pct = ((v - weight.min) / (weight.max - weight.min)) * 100;
+    weight.style.setProperty("--pct", pct + "%");
+  }
+  weight.addEventListener("input", syncWeight);
+  syncWeight();
+
+  function show(el, html) {
+    el.innerHTML = html;
+    el.classList.remove("pop");
+    void el.offsetWidth; // restart animation
+    el.classList.add("pop");
+  }
+
+  // Tab 1: meat weight -> casing length
+  var resultNeed = document.getElementById("resultNeed");
+  document.getElementById("calcNeed").addEventListener("click", function () {
+    var kg = parseFloat(weight.value);
+    var c = CASINGS[selected.need];
+    var meters = kg / c.kgPerM;
+    show(resultNeed,
+      '<div class="answer">You need approximately <b>' + fmt(meters) + ' meters</b> of ' + c.label + ' casing.</div>' +
+      '<div class="sub">For ' + fmt(kg) + ' kg of meat · with 15% spare: ' + fmt(meters * 1.15) + ' m</div>');
+  });
+
+  // Tab 2: casing length -> meat weight
+  var length = document.getElementById("length");
+  var resultMake = document.getElementById("resultMake");
+  function calcMake() {
+    var m = parseFloat(String(length.value).replace(",", "."));
+    if (!isFinite(m) || m <= 0) {
+      show(resultMake, '<span class="placeholder">Please enter a casing length greater than 0 meters.</span>');
+      length.focus();
+      return;
+    }
+    var c = CASINGS[selected.make];
+    var kg = m * c.kgPerM;
+    show(resultMake,
+      '<div class="answer">This length fills approximately <b>' + fmt(kg) + ' kg</b> of meat.</div>' +
+      '<div class="sub">' + fmt(m) + ' m of ' + c.label + ' casing (' + c.mm + ')</div>');
+  }
+  document.getElementById("calcMake").addEventListener("click", calcMake);
+  length.addEventListener("keydown", function (e) { if (e.key === "Enter") calcMake(); });
+})();
+</script>
+</body>
+</html>

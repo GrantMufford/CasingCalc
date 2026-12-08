@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -93,6 +93,13 @@
     display: flex; align-items: center; gap: 10px;
   }
   h2::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--paper-edge) 0 8px, transparent 8px 14px); }
+
+  h3 {
+    font-family: var(--slab);
+    font-size: 18px;
+    margin: 22px 0 8px;
+    color: var(--wood-dark);
+  }
 
   /* Tabs */
   .tabs {
@@ -278,6 +285,12 @@
     text-align: center;
   }
 
+  /* Preparation guide */
+  .guide p { margin: 0 0 12px; font-size: 16px; }
+  .guide ol, .guide ul { margin: 0 0 14px; padding-left: 22px; font-size: 16px; }
+  .guide li { margin-bottom: 8px; }
+  .guide strong { color: var(--wood-dark); }
+
   /* Supplies */
   .supplies p { margin: 0 0 14px; font-size: 16px; }
   .shop { display: grid; gap: 10px; }
@@ -414,8 +427,6 @@
 
       <button class="btn" id="calcMake" type="button">Calculate</button>
 
-      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
-
       <div class="result" id="resultMake" aria-live="polite">
         <span class="placeholder">Enter your casing length, then tap Calculate.</span>
       </div>
@@ -423,207 +434,12 @@
     </section>
   </main>
 
-  <!-- Supplies -->
-  <section class="card supplies" aria-labelledby="buy-h">
-    <h2 id="buy-h">Where to Buy Supplies</h2>
-    <p>Stock up on casings and gear before you start grinding.</p>
-    <div class="shop">
-      <a href="https://ebay.us/YsA2DU" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-sheep-casings">
-        <span class="ico" aria-hidden="true">e</span>
-        <span class="txt"><span class="title">Natural Sheep Casings</span><span class="tag">Affiliate link</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a href="https://ebay.us/2RhnqX" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-casings">
-        <span class="ico" aria-hidden="true">e</span>
-        <span class="txt"><span class="title">Natural Hog Casings</span><span class="tag">Affiliate link</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a href="https://ebay.us/pdQS4p" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-beef-casings">
-        <span class="ico" aria-hidden="true">e</span>
-        <span class="txt"><span class="title">Natural Beef Casings</span><span class="tag">Affiliate link</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-      <a href="https://ebay.us/mrPSRZ" rel="sponsored nofollow noopener" target="_blank" data-affiliate="ebay-general-supplies">
-        <span class="ico" aria-hidden="true">e</span>
-        <span class="txt"><span class="title">General Sausage-Making Supplies</span><span class="tag">Affiliate link</span></span>
-        <span class="arrow" aria-hidden="true">›</span>
-      </a>
-    </div>
-    <p class="fine">If you buy through these links we may earn a small commission at no extra cost to you.</p>
-  </section>
+  <!-- Preparation Guide -->
+  <article class="card guide" aria-labelledby="prep-h">
+    <h2 id="prep-h">How to Prepare Natural Sausage Casings for Use</h2>
+    <p>Preparing natural sausage casings properly is the difference between a smooth, enjoyable stuffing session and a frustrating afternoon spent untangling knots, patching blowouts, and dealing with rubbery or overly salty sausage skins. Whether you are working with narrow sheep casings for thin breakfast links, medium hog casings for classic sausages, or wider beef casings for larger cured styles, natural casings are preserved in salt or concentrated brine. Before they touch your stuffing horn, they need to be measured, flushed, rehydrated, and conditioned.</p>
 
-  <!-- FAQ -->
-  <section class="card faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">FAQ</h2>
-
-    <details>
-      <summary>How much casing do I need per kg of meat?</summary>
-      <div class="a">
-        <p>It depends on the casing diameter. The wider the casing, the more meat each meter holds, so you need fewer meters. Typical figures per kilogram:</p>
-        <table>
-          <thead><tr><th>Casing</th><th>Diameter</th><th>Per 1 kg meat</th></tr></thead>
-          <tbody>
-            <tr><td>Sheep</td><td>22–26 mm</td><td>≈ 3.3 m</td></tr>
-            <tr><td>Hog</td><td>32–35 mm</td><td>≈ 1.8 m</td></tr>
-            <tr><td>Beef</td><td>38 mm+</td><td>≈ 0.9 m</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-
-    <details>
-      <summary>How many kg of sausage does a hank of casing make?</summary>
-      <div class="a">
-        <p>A standard hank is about 91 m (100 yards). A hog casing hank fills roughly <strong>50 kg</strong> of meat, while a sheep casing hank fills about <strong>27 kg</strong>. Beef casings are usually sold in shorter sets, and each meter holds around 1.1 kg.</p>
-      </div>
-    </details>
-
-    <details>
-      <summary>Should I buy extra casing for my batch?</summary>
-      <div class="a">
-        <p>Yes. Add 10–15% on top of the estimate. Natural casings come in uneven lengths, can tear while stuffing, and you lose a little at every tied end. Unused salted casings keep for months in the fridge, so leftovers are never wasted.</p>
-      </div>
-    </details>
-  </section>
-
-  <footer>CasingCalc · Estimates only · Works offline</footer>
-</div>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How much casing do I need per kg of meat?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the casing diameter. Roughly 3.3 m of sheep casing (22–26 mm), 1.8 m of hog casing (32–35 mm), or 0.9 m of beef casing (38 mm+) per kilogram of meat." }
-    },
-    {
-      "@type": "Question",
-      "name": "How many kg of sausage does a hank of casing make?",
-      "acceptedAnswer": { "@type": "Answer", "text": "A standard 91 m (100 yard) hank of hog casing fills roughly 50 kg of meat; a sheep casing hank fills about 27 kg. Beef casing holds around 1.1 kg per meter." }
-    },
-    {
-      "@type": "Question",
-      "name": "Should I buy extra casing for my batch?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add 10–15% to the estimate to allow for uneven lengths, tears while stuffing, and casing lost at tied ends." }
-    }
-  ]
-}
-</script>
-
-<script>
-(function () {
-  "use strict";
-
-  // Approximate stuffed yield per meter of casing (kg of meat per meter).
-  var CASINGS = {
-    sheep: { name: "Sheep", label: "sheep", mm: "22–26mm", kgPerM: 0.30, ring: 16 },
-    hog:   { name: "Hog",   label: "hog",   mm: "32–35mm", kgPerM: 0.55, ring: 22 },
-    beef:  { name: "Beef",  label: "beef",  mm: "38mm+",   kgPerM: 1.10, ring: 28 }
-  };
-  var selected = { need: "hog", make: "hog" };
-
-  function fmt(n) {
-    var r = n >= 100 ? Math.round(n) : Math.round(n * 10) / 10;
-    return r.toLocaleString(undefined, { maximumFractionDigits: 1 });
-  }
-
-  // Build the casing toggle buttons in both tabs.
-  document.querySelectorAll(".toggles").forEach(function (group) {
-    var key = group.getAttribute("data-group");
-    Object.keys(CASINGS).forEach(function (id) {
-      var c = CASINGS[id];
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "toggle";
-      b.setAttribute("data-casing", id);
-      b.setAttribute("aria-pressed", String(selected[key] === id));
-      b.innerHTML =
-        '<span class="ring" aria-hidden="true" style="width:' + c.ring + 'px;height:' + c.ring + 'px"></span>' +
-        '<span class="name">' + c.name + '</span>' +
-        '<span class="mm">' + c.mm + '</span>';
-      b.addEventListener("click", function () {
-        selected[key] = id;
-        group.querySelectorAll(".toggle").forEach(function (t) {
-          t.setAttribute("aria-pressed", String(t === b));
-        });
-      });
-      group.appendChild(b);
-    });
-  });
-
-  // Tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(t); });
-    t.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
-        selectTab(next); next.focus(); e.preventDefault();
-      }
-    });
-  });
-
-  // Weight slider
-  var weight = document.getElementById("weight");
-  var weightOut = document.getElementById("weightOut");
-  function syncWeight() {
-    var v = parseFloat(weight.value);
-    weightOut.textContent = fmt(v);
-    weight.setAttribute("aria-valuetext", fmt(v) + " kilograms");
-    var pct = ((v - weight.min) / (weight.max - weight.min)) * 100;
-    weight.style.setProperty("--pct", pct + "%");
-  }
-  weight.addEventListener("input", syncWeight);
-  syncWeight();
-
-  function show(el, html) {
-    el.innerHTML = html;
-    el.classList.remove("pop");
-    void el.offsetWidth; // restart animation
-    el.classList.add("pop");
-  }
-
-  // Tab 1: meat weight -> casing length
-  var resultNeed = document.getElementById("resultNeed");
-  document.getElementById("calcNeed").addEventListener("click", function () {
-    var kg = parseFloat(weight.value);
-    var c = CASINGS[selected.need];
-    var meters = kg / c.kgPerM;
-    show(resultNeed,
-      '<div class="answer">You need approximately <b>' + fmt(meters) + ' meters</b> of ' + c.label + ' casing.</div>' +
-      '<div class="sub">For ' + fmt(kg) + ' kg of meat · with 15% spare: ' + fmt(meters * 1.15) + ' m</div>');
-  });
-
-  // Tab 2: casing length -> meat weight
-  var length = document.getElementById("length");
-  var resultMake = document.getElementById("resultMake");
-  function calcMake() {
-    var m = parseFloat(String(length.value).replace(",", "."));
-    if (!isFinite(m) || m <= 0) {
-      show(resultMake, '<span class="placeholder">Please enter a casing length greater than 0 meters.</span>');
-      length.focus();
-      return;
-    }
-    var c = CASINGS[selected.make];
-    var kg = m * c.kgPerM;
-    show(resultMake,
-      '<div class="answer">This length fills approximately <b>' + fmt(kg) + ' kg</b> of meat.</div>' +
-      '<div class="sub">' + fmt(m) + ' m of ' + c.label + ' casing (' + c.mm + ')</div>');
-  }
-  document.getElementById("calcMake").addEventListener("click", calcMake);
-  length.addEventListener("keydown", function (e) { if (e.key === "Enter") calcMake(); });
-})();
-</script>
-</body>
-</html>
+    <h3>Step 1: Cutting the Right Length for Your Batch</h3>
+    <p>Pulling an entire bundle of casings out of its packaging at once is one of the fastest ways to create a massive, tangled knot. Natural casings are typically sold as bundled groups of individual strands that vary in length from short pieces to several meters long.</p>
+    <ol>
+      <li><strong>Calculate

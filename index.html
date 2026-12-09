@@ -94,6 +94,13 @@
   }
   h2::after { content: ""; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--paper-edge) 0 8px, transparent 8px 14px); }
 
+  h3 {
+    font-family: var(--slab);
+    font-size: 18px;
+    margin: 22px 0 8px;
+    color: var(--wood-dark);
+  }
+
   /* Tabs */
   .tabs {
     display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -278,6 +285,12 @@
     text-align: center;
   }
 
+  /* Preparation guide */
+  .guide p { margin: 0 0 12px; font-size: 16px; }
+  .guide ol, .guide ul { margin: 0 0 14px; padding-left: 22px; font-size: 16px; }
+  .guide li { margin-bottom: 8px; }
+  .guide strong { color: var(--wood-dark); }
+
   /* Supplies */
   .supplies p { margin: 0 0 14px; font-size: 16px; }
   .shop { display: grid; gap: 10px; }
@@ -340,8 +353,9 @@
 
   footer {
     text-align: center; color: #e9d6b4; font-family: var(--sans); font-size: 13px;
-    margin-top: 26px; opacity: .85;
+    margin-top: 28px; line-height: 1.8; opacity: .9;
   }
+  footer a { color: #e9d6b4; margin: 0 8px; }
 
   @media (min-width: 600px) {
     .wrap { padding-top: 32px; }
@@ -414,14 +428,62 @@
 
       <button class="btn" id="calcMake" type="button">Calculate</button>
 
-      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
-
       <div class="result" id="resultMake" aria-live="polite">
         <span class="placeholder">Enter your casing length, then tap Calculate.</span>
       </div>
       <p class="disclaimer">Casings vary by supplier, grade and how firmly you stuff, so treat this as an estimate.</p>
     </section>
   </main>
+
+  <!-- Preparation Guide -->
+  <article class="card guide" aria-labelledby="prep-h">
+    <h2 id="prep-h">How to Prepare Natural Sausage Casings for Use</h2>
+    <p>Preparing natural sausage casings properly is the difference between a smooth, enjoyable stuffing session and a frustrating afternoon spent untangling knots, patching blowouts, and dealing with rubbery or overly salty sausage skins. Whether you are working with narrow sheep casings for thin breakfast links, medium hog casings for classic sausages, or wider beef casings for larger cured styles, natural casings are preserved in salt or concentrated brine. Before they touch your stuffing horn, they need to be measured, flushed, rehydrated, and conditioned.</p>
+
+    <h3>Step 1: Cutting the Right Length for Your Batch</h3>
+    <p>Pulling an entire bundle of casings out of its packaging at once is one of the fastest ways to create a massive, tangled knot. Natural casings are typically sold as bundled groups of individual strands that vary in length from short pieces to several meters long.</p>
+    <ol>
+      <li><strong>Calculate what you need first:</strong> Before opening your container or pouch, calculate the total length of casing required for your meat batch weight and target diameter using the calculator above. Always add a <strong>15% to 20% buffer</strong> to account for tying off ends, twisting links, and minor trimming.</li>
+      <li><strong>Separate only what you need:</strong> Gently lift the bundle and separate just enough individual strands to reach your target length without disturbing the rest of the pack.</li>
+      <li><strong>Cut cleanly with kitchen shears:</strong> If the strands are tied together at one end, use sharp scissors or kitchen shears to snip the required strands free. Never pull or snap dry salted casings by hand, as the salt crystals act like tiny razor blades against dry tissue and will tear the wall of the casing.</li>
+      <li><strong>Close the remaining pack immediately:</strong> Return the unused portion to its original container or pouch right away so it stays protected from air and moisture.</li>
+    </ol>
+
+    <h3>Step 2: Rinsing the Salt Off and Flushing the Inside</h3>
+    <p>Salted casings are heavily coated in curing salt both inside and out. Skipping an internal flush leaves pockets of concentrated salt trapped inside the tube, which creates friction on the stuffing horn and can throw off the seasoning balance of your sausage mixture.</p>
+    <ol>
+      <li><strong>Initial exterior rinse:</strong> Place your cut strands in a colander or bowl under cool running tap water for 1 to 2 minutes, gently working them between your fingers to dissolve the heavy outer crust of salt.</li>
+      <li><strong>Locate one open end:</strong> Hold a strand up and gently rub the tip between your thumb and forefinger to separate the flat walls into an open circle.</li>
+      <li><strong>Flush water through the inside:</strong> Cup one open end over the faucet nozzle (or fit it over the tip of a kitchen funnel) and run a gentle stream of lukewarm water through the inside of the casing. Watch the bubble of water travel down the entire length of the strand until it exits the far end.</li>
+      <li><strong>Check for weak spots as you flush:</strong> As the water column moves through the casing, look for pinholes, tears, or thin spots. If a section leaks heavily, snip it out now with your shears—you will end up with two clean, reliable strands instead of a blowout mid-stuffing.</li>
+    </ol>
+
+    <h3>Step 3: Soaking the Casings with a Pinch of Bicarbonate of Soda</h3>
+    <p>Once flushed, natural casings need time to rehydrate so the collagen fibers regain their natural elasticity and translucency. Adding a small amount of <strong>bicarbonate of soda (baking soda)</strong> to the soaking water is a classic butcher's trick that gently raises the pH of the water, softening stubborn, stiff casings and giving the finished sausage a cleaner, snappier bite without turning the skin mushy.</p>
+    <ol>
+      <li><strong>Prepare the soaking bath:</strong> Fill a medium mixing bowl with lukewarm water—aim for roughly <strong>30°C to 38°C (85°F to 100°F)</strong>. Avoid hot water, which can partially cook the collagen and cause the casings to shrink, toughen, or become brittle.</li>
+      <li><strong>Add the bicarb:</strong> Stir in <strong>1/2 teaspoon of bicarbonate of soda per 1 liter (4 cups) of water</strong> until completely dissolved. Do not overdo the bicarb; a mild alkaline bath relaxes the tissue, whereas a heavy dose can weaken the casing walls and cause splitting under pressure.</li>
+      <li><strong>Soak for 30 to 60 minutes:</strong> Submerge your flushed strands completely in the solution. Standard hog casings usually reach ideal suppleness in <strong>30 to 45 minutes</strong>, while thicker beef casings or drier sheep casings benefit from a full <strong>60 minutes</strong>.</li>
+      <li><strong>Do a final plain-water rinse:</strong> Just before loading the casings onto your stuffing horn, lift them from the bicarb bath and give them one quick rinse in fresh, cool water. Keep them submerged in a bowl of clean, cool water next to your stuffer—wet casings glide smoothly onto a lubricated stuffing tube, whereas casings left sitting out on a work surface will dry out and stick.</li>
+    </ol>
+
+    <h3>Step 4: Re-Salting Leftover Casings</h3>
+    <p>When you finish stuffing your batch and have unused, soaked strands left over, <strong>never throw them away</strong> and never put wet, unsalted casings straight back into the fridge. Unsalted wet casings will spoil within days. Instead, you can re-salt them in under five minutes so they perform just like new on your next batch.</p>
+    <ol>
+      <li><strong>Drain and squeeze dry:</strong> Lift the unused casings out of the water bowl and gently run them between two fingers to strip away excess surface water.</li>
+      <li><strong>Use pure, non-iodized salt:</strong> Place the damp strands in a shallow dish and toss them thoroughly with <strong>kosher salt, pickling salt, or pure sea salt</strong>. Avoid standard iodized table salt, as iodine and anti-caking agents can discolor natural casings and impart a metallic off-flavor.</li>
+      <li><strong>Coat every millimeter:</strong> Work the salt generously through the coils so every strand is thoroughly coated and no wet, exposed patches remain. The salt will immediately begin drawing residual moisture out of the tissue through osmosis.</li>
+      <li><strong>Drain off excess brine (optional):</strong> If the salt draws out a puddle of liquid after 15 minutes, pour off the excess brine and add another fresh tablespoon of dry salt to create a thick, protective salt pack.</li>
+    </ol>
+
+    <h3>Step 5: Long-Term Storage Best Practices</h3>
+    <p>Properly salted natural casings are remarkably shelf-stable because the high osmotic pressure of concentrated salt prevents bacterial growth. Stored correctly, leftover casings will keep in peak condition for <strong>12 to 18 months</strong>—and often longer.</p>
+    <ul>
+      <li><strong>Choose an airtight container:</strong> Transfer your freshly re-salted casings into a heavy-duty resealable bag (press all air out before sealing) or a tightly sealed glass jar or food-grade plastic container. Label the container with the casing type and diameter, approximate remaining length, and the date.</li>
+      <li><strong>Store in the refrigerator (ideal):</strong> Keep the sealed container in the coldest part of your refrigerator (<strong>1°C to 4°C / 34°F to 39°F</strong>). At fridge temperatures, the casings stay pliable in their salt pack and are ready to be pulled and soaked whenever you need them.</li>
+      <li><strong>Freezing for multi-year storage:</strong> If you buy casings in larger quantities and only make sausage a few times a year, you can store salted casings in the freezer. Because the salt prevents the tissue from freezing solid into ice crystals, freezing will not damage the collagen structure—just let the pack sit on the counter for 15 minutes before separating strands for your next batch.</li>
+    </ul>
+  </article>
 
   <!-- Supplies -->
   <section class="card supplies" aria-labelledby="buy-h">
@@ -486,7 +548,16 @@
     </details>
   </section>
 
-  <footer>CasingCalc · Estimates only · Works offline</footer>
+  <footer>
+    <div>
+      <a href="/">Calculator</a> ·
+      <a href="/about.html">About</a> ·
+      <a href="/contact.html">Contact</a> ·
+      <a href="/privacy-policy.html">Privacy Policy</a> ·
+      <a href="/terms.html">Terms &amp; Disclaimer</a>
+    </div>
+    <div>&copy; 2026 CasingCalc.com · Estimates only · Works offline</div>
+  </footer>
 </div>
 
 <script type="application/ld+json">

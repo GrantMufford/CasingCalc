@@ -234,25 +234,6 @@
 
   :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 
-  /* Responsive advertising space */
-  .ad-placeholder {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: clamp(100px, 25vw, 140px);
-    margin-top: 22px;
-    padding: 16px;
-    border: 1px solid var(--paper-edge);
-    border-radius: 14px;
-    background: var(--cream);
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: .1em;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
   /* Result */
   .result {
     margin-top: 22px;
@@ -402,8 +383,6 @@
       </div>
 
       <button class="btn" id="calcNeed" type="button">Calculate</button>
-
-      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
 
       <div class="result" id="resultNeed" aria-live="polite">
         <span class="placeholder">Set your meat weight and casing type, then tap Calculate.</span>

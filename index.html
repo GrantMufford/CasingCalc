@@ -12,6 +12,12 @@
 <title>CasingCalc: Sausage Casing Length Calculator – How Much Casing Per Kg of Meat</title>
 <meta name="description" content="Free sausage casing calculator. Find out how many meters of sheep, hog or beef casing you need for your meat, or how many Kg of sausage a length of casing will fill. Works offline.">
 <meta name="theme-color" content="#4a2e1c">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T47JZQSV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7025951190938036"
      crossorigin="anonymous"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2e1c'/%3E%3Cpath d='M14 40c0-12 10-22 22-22h6a8 8 0 0 1 0 16h-6a6 6 0 0 0-6 6 8 8 0 0 1-16 0z' fill='%23c8644a'/%3E%3C/svg%3E">
@@ -240,25 +246,6 @@
 
   :focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
 
-  /* Responsive advertising space */
-  .ad-placeholder {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: clamp(100px, 25vw, 140px);
-    margin-top: 22px;
-    padding: 16px;
-    border: 1px solid var(--paper-edge);
-    border-radius: 14px;
-    background: var(--cream);
-    color: var(--muted);
-    font-family: var(--sans);
-    font-size: 12px;
-    letter-spacing: .1em;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
   /* Result */
   .result {
     margin-top: 22px;
@@ -409,8 +396,6 @@
 
       <button class="btn" id="calcNeed" type="button">Calculate</button>
 
-      <aside class="ad-placeholder" aria-label="Advertisement">Advertisement</aside>
-
       <div class="result" id="resultNeed" aria-live="polite">
         <span class="placeholder">Set your meat weight and casing type, then tap Calculate.</span>
       </div>
@@ -556,11 +541,11 @@
 
   <footer>
     <div>
-      <a href="/">Calculator</a> ·
-      <a href="/about.html">About</a> ·
-      <a href="/contact.html">Contact</a> ·
-      <a href="/privacy-policy.html">Privacy Policy</a> ·
-      <a href="/terms.html">Terms &amp; Disclaimer</a>
+      <a href="index.html">Calculator</a> ·
+      <a href="about.html">About</a> ·
+      <a href="contact.html">Contact</a> ·
+      <a href="privacy-policy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms &amp; Disclaimer</a>
     </div>
     <div>&copy; 2026 CasingCalc.com · Estimates only · Works offline</div>
   </footer>

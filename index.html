@@ -473,6 +473,61 @@
       </div>
       <p class="disclaimer">Casings vary by supplier, grade and how firmly you stuff, so treat this as an estimate.</p>
     </section>
+    
+    <!-- Sausage Links -->
+    <section class="card link-card" id="link-calc" aria-labelledby="link-h">
+  <h2 id="link-h">Links &amp; Coils Planner</h2>
+
+  <div class="field">
+    <span class="label">Standard presets</span>
+    <div class="presets" id="linkPresets">
+      <button type="button" class="preset" data-cm="10" data-twist="1.2" aria-pressed="false">10 cm<br>Banger</button>
+      <button type="button" class="preset" data-cm="15" data-twist="1.2" aria-pressed="true">15 cm<br>Brat</button>
+      <button type="button" class="preset" data-cm="30" data-twist="1.2" aria-pressed="false">30 cm<br>Footlong</button>
+      <button type="button" class="preset" data-cm="100" data-twist="0" aria-pressed="false">100 cm<br>Boerewors / Toulouse</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label" for="linkCm">Custom link / coil length</label>
+    <div class="readout" aria-hidden="true"><output id="linkCmOut">15</output><span>cm</span></div>
+    <input type="range" id="linkCm" min="5" max="120" step="1" value="15">
+  </div>
+
+  <div class="inline-row">
+    <div class="field">
+      <label class="label" for="casingCmInput">Casing length (cm)</label>
+      <input type="number" class="mini-input" id="casingCmInput" min="0" step="10" value="1000">
+    </div>
+    <div class="field">
+      <label class="label" for="twistCmInput">Twist allowance (cm)</label>
+      <input type="number" class="mini-input" id="twistCmInput" min="0" max="10" step="0.1" value="1.2">
+    </div>
+  </div>
+
+  <div class="tiles-4" aria-live="polite">
+    <div class="tile">
+      <span class="k">Full Links / Coils</span>
+      <span class="v" id="tileLinks">0</span>
+      <span class="s" id="tilePitch">at 16.2 cm pitch</span>
+    </div>
+    <div class="tile">
+      <span class="k">Chef's Taster Portion</span>
+      <span class="v" id="tileTaster">0 cm</span>
+      <span class="s" id="tileTasterWt">leftover tail</span>
+    </div>
+    <div class="tile">
+      <span class="k">Est. Weight / Link</span>
+      <span class="v" id="tileWeight">—</span>
+      <span class="s">from batch meat</span>
+    </div>
+    <div class="tile">
+      <span class="k">Twist Allowance</span>
+      <span class="v" id="tileTwistUsed">0 cm</span>
+      <span class="s">pinched necks</span>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- Preparation Guide -->
@@ -735,6 +790,71 @@
   document.getElementById("calcMake").addEventListener("click", calcMake);
   length.addEventListener("keydown", function (e) { if (e.key === "Enter") calcMake(); });
 })();
+    var linkCm = document.getElementById("linkCm");
+  var linkCmOut = document.getElementById("linkCmOut");
+  var casingCmInput = document.getElementById("casingCmInput");
+  var twistCmInput = document.getElementById("twistCmInput");
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll("#linkPresets .preset"));
+  var latestMeatKg = 5;
+
+  function setPresetState(activeBtn) {
+    presetBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn === activeBtn));
+    });
+  }
+
+  function renderLinkCalc(overrideCasingCm, overrideMeatKg) {
+    if (typeof overrideCasingCm === "number" && isFinite(overrideCasingCm)) {
+      casingCmInput.value = Math.max(0, Math.round(overrideCasingCm));
+    }
+    if (typeof overrideMeatKg === "number" && isFinite(overrideMeatKg)) {
+      latestMeatKg = Math.max(0, overrideMeatKg);
+    }
+
+    var targetCm = Math.max(1, parseFloat(linkCm.value) || 15);
+    var casingCm = Math.max(0, parseFloat(casingCmInput.value) || 0);
+    var twistCm = Math.max(0, parseFloat(twistCmInput.value) || 0);
+    var pitch = targetCm + twistCm;
+
+    linkCmOut.textContent = String(Math.round(targetCm));
+
+    var fullLinks = pitch > 0 ? Math.floor(casingCm / pitch) : 0;
+    var usedByLinksAndTwists = fullLinks * pitch;
+    var tasterCm = Math.max(0, casingCm - usedByLinksAndTwists);
+    var twistTotalCm = fullLinks > 0 ? fullLinks * twistCm : 0;
+
+    document.getElementById("tileLinks").textContent = fullLinks.toLocaleString();
+    document.getElementById("tilePitch").textContent = "at " + fmt(pitch) + " cm pitch";
+    document.getElementById("tileTaster").textContent = fmt(tasterCm) + " cm";
+    document.getElementById("tileTwistUsed").textContent = fmt(twistTotalCm) + " cm";
+
+    if (fullLinks > 0 && latestMeatKg > 0) {
+      var gramsPerLink = (latestMeatKg * 1000) / fullLinks;
+      document.getElementById("tileWeight").textContent = Math.round(gramsPerLink) + " g";
+      var tasterGrams = (tasterCm / Math.max(1, casingCm)) * (latestMeatKg * 1000);
+      document.getElementById("tileTasterWt").textContent = "~" + Math.round(tasterGrams) + " g est.";
+    } else {
+      document.getElementById("tileWeight").textContent = "—";
+      document.getElementById("tileTasterWt").textContent = "leftover tail";
+    }
+  }
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      linkCm.value = btn.getAttribute("data-cm");
+      twistCmInput.value = btn.getAttribute("data-twist");
+      setPresetState(btn);
+      renderLinkCalc();
+    });
+  });
+
+  linkCm.addEventListener("input", function () {
+    setPresetState(null);
+    renderLinkCalc();
+  });
+  casingCmInput.addEventListener("input", function () { renderLinkCalc(); });
+  twistCmInput.addEventListener("input", function () { renderLinkCalc(); });
+  renderLinkCalc();
 </script>
 </body>
 </html>

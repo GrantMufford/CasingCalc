@@ -1,3 +1,13 @@
+
+
+
+Grant Mufford
+
+
+index
+
+Export
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,11 +22,6 @@
 <title>CasingCalc: Sausage Casing Length Calculator – How Much Casing Per Kg of Meat</title>
 <meta name="description" content="Free sausage casing calculator. Find out how many meters of sheep, hog or beef casing you need for your meat, or how many Kg of sausage a length of casing will fill. Works offline.">
 <meta name="theme-color" content="#4a2e1c">
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7025951190938036"
      crossorigin="anonymous"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2e1c'/%3E%3Cpath d='M14 40c0-12 10-22 22-22h6a8 8 0 0 1 0 16h-6a6 6 0 0 0-6 6 8 8 0 0 1-16 0z' fill='%23c8644a'/%3E%3C/svg%3E">
@@ -349,6 +354,58 @@
   }
   footer a { color: #e9d6b4; margin: 0 8px; }
 
+  /* Links & Coils Planner */
+  .link-card { margin-top: 18px; }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 520px) {
+    .presets { grid-template-columns: repeat(4, 1fr); }
+  }
+  .preset {
+    appearance: none; cursor: pointer;
+    min-height: 54px; padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--paper-edge);
+    background: #fffaf0; color: var(--wood-dark);
+    font-family: var(--slab); font-size: 13px; font-weight: 700; line-height: 1.2;
+  }
+  .preset[aria-pressed="true"] {
+    background: var(--wood-dark); border-color: var(--wood-dark); color: var(--cream);
+    box-shadow: inset 0 0 0 2px var(--mustard);
+  }
+  .inline-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+  }
+  .inline-row .field { margin-bottom: 8px; }
+  .mini-input {
+    width: 100%; min-height: 46px; padding: 8px 12px;
+    font-family: var(--slab); font-size: 18px; font-weight: 700;
+    color: var(--wood-dark); background: #fffaf0;
+    border: 2px solid var(--paper-edge); border-radius: 12px;
+  }
+  .tiles-4 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px;
+  }
+  .tile {
+    background: #f3e6cd; border: 2px solid #d6bf98; border-radius: 14px;
+    padding: 14px 12px; text-align: center;
+  }
+  .tile .k {
+    display: block; font-family: var(--sans); font-size: 11px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  }
+  .tile .v {
+    display: block; margin-top: 4px; font-family: var(--slab);
+    font-size: 26px; font-weight: 700; color: var(--wood-dark); line-height: 1.15;
+  }
+  .tile .s {
+    display: block; margin-top: 4px; font-family: var(--sans); font-size: 12px; color: var(--muted);
+  }
+
   @media (min-width: 600px) {
     .wrap { padding-top: 32px; }
     .card { padding: 28px 28px; }
@@ -357,55 +414,6 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
-.link-card { margin-top: 18px; }
-.presets {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-@media (min-width: 520px) {
-  .presets { grid-template-columns: repeat(4, 1fr); }
-}
-.preset {
-  appearance: none; cursor: pointer;
-  min-height: 54px; padding: 8px 10px;
-  border-radius: 12px;
-  border: 2px solid var(--paper-edge);
-  background: #fffaf0; color: var(--wood-dark);
-  font-family: var(--slab); font-size: 13px; font-weight: 700; line-height: 1.2;
-}
-.preset[aria-pressed="true"] {
-  background: var(--wood-dark); border-color: var(--wood-dark); color: var(--cream);
-  box-shadow: inset 0 0 0 2px var(--mustard);
-}
-.inline-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
-}
-.mini-input {
-  width: 100%; min-height: 46px; padding: 8px 12px;
-  font-family: var(--slab); font-size: 18px; font-weight: 700;
-  color: var(--wood-dark); background: #fffaf0;
-  border: 2px solid var(--paper-edge); border-radius: 12px;
-}
-.tiles-4 {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px;
-}
-.tile {
-  background: #f3e6cd; border: 2px solid #d6bf98; border-radius: 14px;
-  padding: 14px 12px; text-align: center;
-}
-.tile .k {
-  display: block; font-family: var(--sans); font-size: 11px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-}
-.tile .v {
-  display: block; margin-top: 4px; font-family: var(--slab);
-  font-size: 26px; font-weight: 700; color: var(--wood-dark); line-height: 1.15;
-}
-.tile .s {
-  display: block; margin-top: 4px; font-family: var(--sans); font-size: 12px; color: var(--muted);
-}
 </style>
 </head>
 <body>
@@ -472,62 +480,62 @@
       </div>
       <p class="disclaimer">Casings vary by supplier, grade and how firmly you stuff, so treat this as an estimate.</p>
     </section>
-    
-    <!-- Sausage Links -->
-    <section class="card link-card" id="link-calc" aria-labelledby="link-h">
-  <h2 id="link-h">Links &amp; Coils Planner</h2>
-
-  <div class="field">
-    <span class="label">Standard presets</span>
-    <div class="presets" id="linkPresets">
-      <button type="button" class="preset" data-cm="10" data-twist="1.2" aria-pressed="false">10 cm<br>Banger</button>
-      <button type="button" class="preset" data-cm="15" data-twist="1.2" aria-pressed="true">15 cm<br>Brat</button>
-      <button type="button" class="preset" data-cm="30" data-twist="1.2" aria-pressed="false">30 cm<br>Footlong</button>
-      <button type="button" class="preset" data-cm="100" data-twist="0" aria-pressed="false">100 cm<br>Boerewors / Toulouse</button>
-    </div>
-  </div>
-
-  <div class="field">
-    <label class="label" for="linkCm">Custom link / coil length</label>
-    <div class="readout" aria-hidden="true"><output id="linkCmOut">15</output><span>cm</span></div>
-    <input type="range" id="linkCm" min="5" max="120" step="1" value="15">
-  </div>
-
-  <div class="inline-row">
-    <div class="field">
-      <label class="label" for="casingCmInput">Casing length (cm)</label>
-      <input type="number" class="mini-input" id="casingCmInput" min="0" step="10" value="1000">
-    </div>
-    <div class="field">
-      <label class="label" for="twistCmInput">Twist allowance (cm)</label>
-      <input type="number" class="mini-input" id="twistCmInput" min="0" max="10" step="0.1" value="1.2">
-    </div>
-  </div>
-
-  <div class="tiles-4" aria-live="polite">
-    <div class="tile">
-      <span class="k">Full Links / Coils</span>
-      <span class="v" id="tileLinks">0</span>
-      <span class="s" id="tilePitch">at 16.2 cm pitch</span>
-    </div>
-    <div class="tile">
-      <span class="k">Chef's Taster Portion</span>
-      <span class="v" id="tileTaster">0 cm</span>
-      <span class="s" id="tileTasterWt">leftover tail</span>
-    </div>
-    <div class="tile">
-      <span class="k">Est. Weight / Link</span>
-      <span class="v" id="tileWeight">—</span>
-      <span class="s">from batch meat</span>
-    </div>
-    <div class="tile">
-      <span class="k">Twist Allowance</span>
-      <span class="v" id="tileTwistUsed">0 cm</span>
-      <span class="s">pinched necks</span>
-    </div>
-  </div>
-</section>
   </main>
+
+  <!-- Sausage Links & Coils Planner -->
+  <section class="card link-card" id="link-calc" aria-labelledby="link-h">
+    <h2 id="link-h">Links &amp; Coils Planner</h2>
+
+    <div class="field">
+      <span class="label">Standard presets</span>
+      <div class="presets" id="linkPresets">
+        <button type="button" class="preset" data-cm="10" data-twist="1.2" aria-pressed="false">10 cm<br>Banger</button>
+        <button type="button" class="preset" data-cm="15" data-twist="1.2" aria-pressed="true">15 cm<br>Brat</button>
+        <button type="button" class="preset" data-cm="30" data-twist="1.2" aria-pressed="false">30 cm<br>Footlong</button>
+        <button type="button" class="preset" data-cm="100" data-twist="0" aria-pressed="false">100 cm<br>Boerewors / Toulouse</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="linkCm">Custom link / coil length</label>
+      <div class="readout" aria-hidden="true"><output id="linkCmOut">15</output><span>cm</span></div>
+      <input type="range" id="linkCm" min="5" max="120" step="1" value="15">
+    </div>
+
+    <div class="inline-row">
+      <div class="field">
+        <label class="label" for="casingCmInput">Casing length (cm)</label>
+        <input type="number" class="mini-input" id="casingCmInput" min="0" step="10" value="1000">
+      </div>
+      <div class="field">
+        <label class="label" for="twistCmInput">Twist allowance (cm)</label>
+        <input type="number" class="mini-input" id="twistCmInput" min="0" max="10" step="0.1" value="1.2">
+      </div>
+    </div>
+
+    <div class="tiles-4" aria-live="polite">
+      <div class="tile">
+        <span class="k">Full Links / Coils</span>
+        <span class="v" id="tileLinks">0</span>
+        <span class="s" id="tilePitch">at 16.2 cm pitch</span>
+      </div>
+      <div class="tile">
+        <span class="k">Chef's Taster Portion</span>
+        <span class="v" id="tileTaster">0 cm</span>
+        <span class="s" id="tileTasterWt">leftover tail</span>
+      </div>
+      <div class="tile">
+        <span class="k">Est. Weight / Link</span>
+        <span class="v" id="tileWeight">—</span>
+        <span class="s">from batch meat</span>
+      </div>
+      <div class="tile">
+        <span class="k">Twist Allowance</span>
+        <span class="v" id="tileTwistUsed">0 cm</span>
+        <span class="s">pinched necks</span>
+      </div>
+    </div>
+  </section>
 
   <!-- Preparation Guide -->
   <article class="card guide" aria-labelledby="prep-h">
@@ -759,37 +767,8 @@
     el.classList.add("pop");
   }
 
-  // Tab 1: meat weight -> casing length
-  var resultNeed = document.getElementById("resultNeed");
-  document.getElementById("calcNeed").addEventListener("click", function () {
-    var kg = parseFloat(weight.value);
-    var c = CASINGS[selected.need];
-    var meters = kg / c.kgPerM;
-    show(resultNeed,
-      '<div class="answer">You need approximately <b>' + fmt(meters) + ' meters</b> of ' + c.label + ' casing.</div>' +
-      '<div class="sub">For ' + fmt(kg) + ' kg of meat · with 15% spare: ' + fmt(meters * 1.15) + ' m</div>');
-  });
-
-  // Tab 2: casing length -> meat weight
-  var length = document.getElementById("length");
-  var resultMake = document.getElementById("resultMake");
-  function calcMake() {
-    var m = parseFloat(String(length.value).replace(",", "."));
-    if (!isFinite(m) || m <= 0) {
-      show(resultMake, '<span class="placeholder">Please enter a casing length greater than 0 meters.</span>');
-      length.focus();
-      return;
-    }
-    var c = CASINGS[selected.make];
-    var kg = m * c.kgPerM;
-    show(resultMake,
-      '<div class="answer">This length fills approximately <b>' + fmt(kg) + ' kg</b> of meat.</div>' +
-      '<div class="sub">' + fmt(m) + ' m of ' + c.label + ' casing (' + c.mm + ')</div>');
-  }
-  document.getElementById("calcMake").addEventListener("click", calcMake);
-  length.addEventListener("keydown", function (e) { if (e.key === "Enter") calcMake(); });
-})();
-    var linkCm = document.getElementById("linkCm");
+  // Secondary 4-tile link calculator
+  var linkCm = document.getElementById("linkCm");
   var linkCmOut = document.getElementById("linkCmOut");
   var casingCmInput = document.getElementById("casingCmInput");
   var twistCmInput = document.getElementById("twistCmInput");
@@ -816,6 +795,8 @@
     var pitch = targetCm + twistCm;
 
     linkCmOut.textContent = String(Math.round(targetCm));
+    var pct = ((targetCm - linkCm.min) / (linkCm.max - linkCm.min)) * 100;
+    linkCm.style.setProperty("--pct", pct + "%");
 
     var fullLinks = pitch > 0 ? Math.floor(casingCm / pitch) : 0;
     var usedByLinksAndTwists = fullLinks * pitch;
@@ -853,7 +834,41 @@
   });
   casingCmInput.addEventListener("input", function () { renderLinkCalc(); });
   twistCmInput.addEventListener("input", function () { renderLinkCalc(); });
+
+  // Tab 1: meat weight -> casing length
+  var resultNeed = document.getElementById("resultNeed");
+  document.getElementById("calcNeed").addEventListener("click", function () {
+    var kg = parseFloat(weight.value);
+    var c = CASINGS[selected.need];
+    var meters = kg / c.kgPerM;
+    show(resultNeed,
+      '<div class="answer">You need approximately <b>' + fmt(meters) + ' meters</b> of ' + c.label + ' casing.</div>' +
+      '<div class="sub">For ' + fmt(kg) + ' kg of meat · with 15% spare: ' + fmt(meters * 1.15) + ' m</div>');
+    renderLinkCalc(meters * 100, kg);
+  });
+
+  // Tab 2: casing length -> meat weight
+  var length = document.getElementById("length");
+  var resultMake = document.getElementById("resultMake");
+  function calcMake() {
+    var m = parseFloat(String(length.value).replace(",", "."));
+    if (!isFinite(m) || m <= 0) {
+      show(resultMake, '<span class="placeholder">Please enter a casing length greater than 0 meters.</span>');
+      length.focus();
+      return;
+    }
+    var c = CASINGS[selected.make];
+    var kg = m * c.kgPerM;
+    show(resultMake,
+      '<div class="answer">This length fills approximately <b>' + fmt(kg) + ' kg</b> of meat.</div>' +
+      '<div class="sub">' + fmt(m) + ' m of ' + c.label + ' casing (' + c.mm + ')</div>');
+    renderLinkCalc(m * 100, kg);
+  }
+  document.getElementById("calcMake").addEventListener("click", calcMake);
+  length.addEventListener("keydown", function (e) { if (e.key === "Enter") calcMake(); });
+
   renderLinkCalc();
+})();
 </script>
 </body>
 </html>
